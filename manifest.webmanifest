@@ -1,0 +1,9 @@
+{
+  "name": "Fasting Log",
+  "short_name": "FastingLog",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f131a",
+  "theme_color": "#12161f",
+  "icons": []
+}
