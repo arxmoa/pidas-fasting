@@ -6,6 +6,7 @@
   --muted: #98a3b8;
   --accent: #38bdf8;
   --accent-text: #07131d;
+  --salt: #34d399;
   --border: #2a3344;
 }
 
@@ -64,6 +65,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
@@ -74,6 +76,11 @@ h2 {
   background: var(--surface-2);
   color: var(--accent);
   border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.badge-salt {
+  color: var(--salt);
 }
 
 .preset-row {
@@ -134,15 +141,28 @@ h2 {
   gap: 8px;
 }
 
-.meal-form {
+.meal-form,
+.intake-form {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 128px;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
 }
 
 label {
@@ -190,12 +210,28 @@ textarea {
   border-color: var(--border);
 }
 
+.btn-del {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 .log-list {
   list-style: none;
   margin: 0 0 14px;
   padding: 0;
   display: grid;
   gap: 8px;
+}
+
+.intake-list {
+  margin-top: 12px;
+  margin-bottom: 0;
 }
 
 .log-item {
@@ -205,6 +241,7 @@ textarea {
   padding: 8px 10px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
   font-size: 0.86rem;
 }

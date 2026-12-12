@@ -47,8 +47,46 @@
         <div class="action-row">
           <button id="btn-toggle-fast" type="button" class="btn btn-primary">단식 시작</button>
           <button id="btn-add-water" type="button" class="btn btn-secondary">+250ml 물</button>
-          <button id="btn-add-supp" type="button" class="btn btn-secondary">영양제 체크</button>
+          <button id="btn-quick-salt" type="button" class="btn btn-secondary">+소금물 (지금)</button>
         </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>소금물 · 영양제 기록</h2>
+          <span id="intake-status" class="badge">소금물 미섭취 · 영양제 0건</span>
+        </div>
+
+        <div class="preset-row" id="supp-presets">
+          <button type="button" class="chip" data-supp="크레아틴">크레아틴</button>
+          <button type="button" class="chip" data-supp="마그네슘">마그네슘</button>
+          <button type="button" class="chip" data-supp="비타민D">비타민D</button>
+          <button type="button" class="chip" data-supp="오메가3">오메가3</button>
+          <button type="button" class="chip" data-supp="종합비타민">종합비타민</button>
+        </div>
+
+        <form id="intake-form" class="intake-form">
+          <div class="grid-3">
+            <label>
+              구분
+              <select id="intake-kind">
+                <option value="영양제">영양제</option>
+                <option value="소금물">소금물</option>
+              </select>
+            </label>
+            <label>
+              항목 / 메모
+              <input id="intake-name" type="text" placeholder="예: 크레아틴 5g / 소금물 500ml" />
+            </label>
+            <label>
+              시각 (비우면 지금)
+              <input id="intake-time" type="time" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-secondary">시각 지정 기록 추가</button>
+        </form>
+
+        <ul id="intake-list" class="log-list intake-list"></ul>
       </section>
 
       <section class="card">
@@ -99,7 +137,7 @@
       <section class="card">
         <div class="card-head">
           <h2>오늘 로그 &amp; P-IDAS 환류</h2>
-          <span id="summary-stats" class="meta">수분 0ml · 영양제 0회</span>
+          <span id="summary-stats" class="meta">수분 0ml · 소금물 0회 · 영양제 0건</span>
         </div>
 
         <ul id="log-list" class="log-list"></ul>
@@ -110,7 +148,7 @@
         </div>
 
         <label class="preview-label" for="md-preview">환류 마크다운 미리보기 (Frontmatter 없음)</label>
-        <textarea id="md-preview" rows="12" readonly></textarea>
+        <textarea id="md-preview" rows="14" readonly></textarea>
       </section>
     </main>
 
