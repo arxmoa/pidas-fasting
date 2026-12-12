@@ -2,8 +2,16 @@
   "name": "Fasting Log",
   "short_name": "FastingLog",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f131a",
   "theme_color": "#12161f",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

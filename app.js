@@ -247,3 +247,14 @@ setInterval(() => {
 }, 1000);
 
 render();
+
+if (
+  "serviceWorker" in navigator &&
+  (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")
+) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // 로컬 file:// 또는 미지원 환경에서는 무시
+    });
+  });
+}
